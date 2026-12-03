@@ -13,3 +13,5 @@
 *.ulf
 /.vscode/
 /.utmp/
+/Assets/Plugins/GamePush/
+/Assets/Plugins/GamePush.meta

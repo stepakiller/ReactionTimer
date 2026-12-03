@@ -1,26 +1,24 @@
 using UnityEngine;
 
-[RequireComponent(typeof(AdService))]
+[RequireComponent(typeof(CloudRecord))]
 public class ReactionTimer : MonoBehaviour
 {
     private enum Phase { Menu, Waiting, Ready, Results }
     private Phase phase;
-    private AdService ads;
+    private CloudRecord record;
     private float deadline;
     private float signalAt;
     private int hits;
     private int lastMs;
-    private bool usedBonus;
     private bool tooSoon;
     private GUIStyle label;
     private GUIStyle button;
 
-    private void Awake() => ads = GetComponent<AdService>();
+    private void Awake() => record = GetComponent<CloudRecord>();
 
     private void StartRound(float seconds)
     {
         deadline = Time.unscaledTime + seconds;
-        ads.SetBanner(false);
         WaitForSignal();
     }
 
@@ -36,7 +34,7 @@ public class ReactionTimer : MonoBehaviour
         if (Time.unscaledTime >= deadline)
         {
             phase = Phase.Results;
-            ads.SetBanner(true);
+            record.RegisterScore(hits);
         }
         else if (phase == Phase.Waiting && Time.unscaledTime >= signalAt)
         {
@@ -56,20 +54,17 @@ public class ReactionTimer : MonoBehaviour
         if (phase == Phase.Menu || phase == Phase.Results)
         {
             GUI.Label(new Rect(0, 140, 380, 80), phase == Phase.Menu ? "Tap when the button turns green." : $"Round over\nHits: {hits}", label);
-            GUI.enabled = !ads.ShowingReward;
             if (GUI.Button(new Rect(40, 240, 300, 58), "Start round", button))
             {
                 hits = lastMs = 0;
-                usedBonus = tooSoon = false;
+                tooSoon = false;
                 StartRound(20);
             }
-            if (phase == Phase.Results && !usedBonus)
-            {
-                GUI.enabled = ads.RewardReady;
-                if (GUI.Button(new Rect(40, 316, 300, 58), "Watch ad for 10 more seconds", button))
-                    ads.ShowReward(() => { usedBonus = true; StartRound(10); });
-            }
-            GUI.enabled = true;
+            GUI.Label(new Rect(0, 110, 380, 32), $"Best: {record.Best}", label);
+            GUI.Label(new Rect(0, 324, 380, 38), record.PlayerLabel, label);
+            if (record.CanLogin && GUI.Button(new Rect(70, 371, 240, 52), "Sign in", button))
+                record.Login();
+            GUI.Label(new Rect(0, 448, 380, 45), record.Status, label);
             return;
         }
         GUI.Label(new Rect(0, 145, 380, 42), $"Hits: {hits}     Time: {Mathf.CeilToInt(deadline - Time.unscaledTime)}", label);

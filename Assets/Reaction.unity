@@ -158,17 +158,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 315813073}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7051ca354f5b0904593fc3347f4582c7, type: 3}
+  m_Script: {fileID: 11500000, guid: 76eb1633862749be9eabe93cc98c934c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AdService
-  android:
-    gameId: 800486667
-    banner: BP_Banner_Android
-    rewarded: BP_Rewarded_Android
-  ios:
-    gameId: 800486669
-    banner: BP_Banner_iOS
-    rewarded: Rewarded_iOS
+  m_EditorClassIdentifier: Assembly-CSharp::CloudRecord
 --- !u!4 &315813076
 Transform:
   m_ObjectHideFlags: 0
