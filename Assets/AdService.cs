@@ -12,8 +12,8 @@ public sealed class AdService : MonoBehaviour, IUnityAdsInitializationListener, 
         public string rewarded;
     }
 
-    [SerializeField] private Placements android = new Placements { banner = "Banner_Android", rewarded = "Rewarded_Android" };
-    [SerializeField] private Placements ios = new Placements { banner = "Banner_iOS", rewarded = "Rewarded_iOS" };
+    [SerializeField] private Placements android = new Placements { banner = "BP_Banner_Android", rewarded = "BP_Rewarded_Android" };
+    [SerializeField] private Placements ios = new Placements { banner = "BP_Banner_iOS", rewarded = "Rewarded_iOS" };
 
     private Placements ids;
     private bool bannerWanted = true;

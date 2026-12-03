@@ -163,11 +163,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AdService
   android:
     gameId: 800486667
-    banner: Banner_Android
-    rewarded: Rewarded_Android
+    banner: BP_Banner_Android
+    rewarded: BP_Rewarded_Android
   ios:
     gameId: 800486669
-    banner: Banner_iOS
+    banner: BP_Banner_iOS
     rewarded: Rewarded_iOS
 --- !u!4 &315813076
 Transform:
