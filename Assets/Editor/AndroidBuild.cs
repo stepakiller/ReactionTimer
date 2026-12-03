@@ -26,7 +26,10 @@ public static class AndroidBuild
         PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.X86_64;
         AssetDatabase.SaveAssets();
-        var report = BuildPipeline.BuildPlayer(new[] {path}, Environment.GetEnvironmentVariable("REACTION_APK"), BuildTarget.Android, BuildOptions.None);
+        BuildOptions options = Environment.GetEnvironmentVariable("REACTION_DEVELOPMENT") == "1"
+            ? BuildOptions.Development
+            : BuildOptions.None;
+        var report = BuildPipeline.BuildPlayer(new[] {path}, Environment.GetEnvironmentVariable("REACTION_APK"), BuildTarget.Android, options);
         if (report.summary.result != BuildResult.Succeeded) throw new Exception(report.summary.result.ToString());
     }
 }

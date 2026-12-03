@@ -13,3 +13,5 @@
 *.ulf
 /.vscode/
 /.utmp/
+/Assets/Resources/GameAnalytics/Settings.asset
+/Assets/Resources/GameAnalytics/Settings.asset.meta

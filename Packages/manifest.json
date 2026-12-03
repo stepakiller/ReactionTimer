@@ -2,6 +2,16 @@
   "dependencies": {
     "com.unity.ads": "4.16.4",
     "com.unity.modules.imgui": "1.0.0",
-    "com.unity.modules.androidjni": "1.0.0"
-  }
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.gameanalytics.sdk": "8.3.1"
+  },
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "scopes": [
+        "com.gameanalytics"
+      ],
+      "url": "https://package.openupm.com"
+    }
+  ]
 }
