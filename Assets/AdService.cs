@@ -50,19 +50,28 @@ public sealed class AdService : MonoBehaviour, IUnityAdsInitializationListener, 
 
     private void LoadBanner()
     {
-        Advertisement.Banner.Load(ids.banner, new BannerLoadOptions
+        RunBannerAction(() => Advertisement.Banner.Load(ids.banner, new BannerLoadOptions
         {
             loadCallback = () => { bannerLoaded = true; SetBanner(bannerWanted); },
             errorCallback = message => { Debug.LogWarning(message); Invoke(nameof(LoadBanner), 15f); }
-        });
+        }));
     }
 
     public void SetBanner(bool visible)
     {
         bannerWanted = visible;
         if (!bannerLoaded) return;
-        if (visible && !showing) Advertisement.Banner.Show(ids.banner);
-        else Advertisement.Banner.Hide(false);
+        if (visible && !showing) RunBannerAction(() => Advertisement.Banner.Show(ids.banner));
+        else RunBannerAction(() => Advertisement.Banner.Hide(false));
+    }
+
+    private static void RunBannerAction(Action action)
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        UnityEngine.Android.AndroidApplication.InvokeOnUIThread(action);
+#else
+        action();
+#endif
     }
 
     private void LoadReward() => Advertisement.Load(ids.rewarded, this);
