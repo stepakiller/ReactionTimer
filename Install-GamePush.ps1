@@ -1,7 +1,7 @@
 param(
-    [int]$ProjectId = 0,
+    [int]$ProjectId = 34470,
     [ValidatePattern('^[A-Za-z0-9_-]*$')]
-    [string]$PublicToken = ''
+    [string]$PublicToken = 'ryam2FJxjFXZiPVN4Eu0Exo3mnFCXx9E'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -45,11 +45,6 @@ if (!$installed) {
 
 $jsonConfig = Join-Path $destination 'Data/EditorSaves.json'
 $config = Get-Content $jsonConfig -Raw | ConvertFrom-Json
-if ($installed -and !$PSBoundParameters.ContainsKey('ProjectId') -and !$PSBoundParameters.ContainsKey('PublicToken')) {
-    $ProjectId = $config.id
-    $PublicToken = $config.token
-}
-
 $jsConfig = Join-Path $destination 'JS/_dataFields.jspre'
 @"
 const dataProjectId = '$ProjectId';
